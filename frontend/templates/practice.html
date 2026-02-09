@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}练习 - {{ material.title }}{% endblock %}
+
+{% block content %}
+<div class="practice-header">
+    <a href="/" class="back-link">&larr; 返回材料库</a>
+    <h1 id="material-title">{{ material.title }}</h1>
+    <p class="material-meta">
+        <span class="speaker">{{ material.speaker }}</span>
+        <span class="difficulty-badge difficulty-{{ material.difficulty }}">{{ material.difficulty }}</span>
+        <span class="wpm">~{{ material.wpm }} wpm</span>
+    </p>
+    <p class="description-zh">{{ material.description_zh }}</p>
+</div>
+
+<div class="practice-layout">
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-card">
+            <h2>准备材料中 Preparing...</h2>
+            <div class="loading-steps">
+                <div class="loading-step" id="step-transcript">
+                    <span class="step-icon" id="step-transcript-icon">○</span>
+                    <span class="step-label">加载字幕 Loading transcript...</span>
+                </div>
+                <div class="loading-step" id="step-audio">
+                    <span class="step-icon" id="step-audio-icon">○</span>
+                    <span class="step-label">下载音频 Downloading audio...</span>
+                </div>
+            </div>
+            <div class="loading-progress-bar-container">
+                <div class="loading-progress-bar" id="loading-progress-bar"></div>
+            </div>
+            <div id="loading-error" class="loading-error" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- Left: Audio Player + Controls -->
+    <div class="player-panel">
+        <div class="audio-player" id="audio-player">
+            <div class="player-status" id="player-status">点击下方按钮加载音频...</div>
+            <div class="progress-bar-container" id="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="time-display">
+                <span id="current-time">0:00</span> / <span id="total-time">0:00</span>
+            </div>
+            <div class="player-controls">
+                <button id="btn-prev" class="ctrl-btn" title="上一句 (←)">⏮</button>
+                <button id="btn-play" class="ctrl-btn ctrl-btn-primary" title="播放/暂停 (Space)">▶</button>
+                <button id="btn-next" class="ctrl-btn" title="下一句 (→)">⏭</button>
+                <button id="btn-repeat" class="ctrl-btn" title="重复当前句 (L)">🔁</button>
+            </div>
+            <div class="speed-controls">
+                <span class="speed-label">语速 Speed:</span>
+                <button class="speed-btn" data-speed="0.75">0.75x</button>
+                <button class="speed-btn active" data-speed="1">1.0x</button>
+                <button class="speed-btn" data-speed="1.25">1.25x</button>
+            </div>
+        </div>
+
+        <!-- Recording Controls -->
+        <div class="record-panel">
+            <button id="btn-record" class="record-btn" title="录音 (R)">
+                <span class="record-icon"></span>
+                <span class="record-text">开始录音 Record</span>
+            </button>
+            <div id="record-status" class="record-status"></div>
+        </div>
+
+        <!-- Analysis Result -->
+        <div id="analysis-result" class="analysis-result" style="display:none;">
+            <h3>分析结果 Analysis</h3>
+            <div class="accuracy-display">
+                <span class="accuracy-label">准确率 Accuracy:</span>
+                <span id="accuracy-value" class="accuracy-value">0%</span>
+            </div>
+            <div id="word-comparison" class="word-comparison"></div>
+            <div class="transcribed-text">
+                <span class="label">你说的 You said:</span>
+                <span id="transcribed-text"></span>
+            </div>
+        </div>
+
+        <div class="shortcuts-help">
+            <h4>快捷键 Shortcuts</h4>
+            <ul>
+                <li><kbd>Space</kbd> 播放/暂停 Play/Pause</li>
+                <li><kbd>R</kbd> 录音 Record</li>
+                <li><kbd>←</kbd> 上一句 Previous</li>
+                <li><kbd>→</kbd> 下一句 Next</li>
+                <li><kbd>L</kbd> 重复当前句 Repeat</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right: Transcript -->
+    <div class="transcript-panel">
+        <h2>字幕 Transcript</h2>
+        <div id="transcript-list" class="transcript-list">
+            <div class="loading">加载字幕中 Loading transcript...</div>
+        </div>
+    </div>
+</div>
+
+<audio id="audio-element" preload="auto"></audio>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.MATERIAL_ID = "{{ material.id }}";
+    window.YOUTUBE_ID = "{{ material.youtube_id }}";
+</script>
+<script src="{{ url_for('static', filename='js/audio-player.js') }}"></script>
+<script src="{{ url_for('static', filename='js/transcript-sync.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recorder.js') }}"></script>
+<script src="{{ url_for('static', filename='js/practice.js') }}"></script>
+{% endblock %}

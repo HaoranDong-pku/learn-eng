@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}LearnEng - 练习进度{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>练习进度 Progress</h1>
+    <p class="subtitle">追踪你的影子跟读练习 / Track your shadowing practice</p>
+</div>
+
+<div class="progress-overview" id="progress-overview">
+    <div class="stat-card">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">总练习次数 Total Practices</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="stat-materials">0</div>
+        <div class="stat-label">已练材料数 Materials Practiced</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="stat-accuracy">0%</div>
+        <div class="stat-label">平均准确率 Avg Accuracy</div>
+    </div>
+</div>
+
+<div class="progress-sections">
+    <section class="progress-section">
+        <h2>每日统计 Daily Stats (近7天)</h2>
+        <div id="daily-stats" class="daily-stats">
+            <p class="empty-state">暂无数据 No data yet</p>
+        </div>
+    </section>
+
+    <section class="progress-section">
+        <h2>各材料进度 By Material</h2>
+        <div id="material-stats" class="material-stats">
+            <p class="empty-state">暂无数据 No data yet</p>
+        </div>
+    </section>
+
+    <section class="progress-section">
+        <h2>最近练习 Recent Sessions</h2>
+        <div id="recent-sessions" class="recent-sessions">
+            <p class="empty-state">暂无数据 No data yet</p>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const resp = await fetch("/api/progress");
+        const data = await resp.json();
+
+        // Overall stats
+        document.getElementById("stat-total").textContent = data.overall.total_practices;
+        document.getElementById("stat-materials").textContent = data.overall.materials_practiced;
+        document.getElementById("stat-accuracy").textContent = data.overall.avg_accuracy + "%";
+
+        // Daily stats
+        const dailyEl = document.getElementById("daily-stats");
+        if (data.daily.length > 0) {
+            dailyEl.innerHTML = `<table class="stats-table">
+                <thead><tr><th>日期 Date</th><th>练习次数 Count</th><th>平均准确率 Avg</th></tr></thead>
+                <tbody>${data.daily.map(d => `
+                    <tr>
+                        <td>${d.date}</td>
+                        <td>${d.practice_count}</td>
+                        <td>${d.avg_accuracy}%</td>
+                    </tr>`).join("")}
+                </tbody></table>`;
+        }
+
+        // Material stats
+        const matEl = document.getElementById("material-stats");
+        if (data.by_material.length > 0) {
+            matEl.innerHTML = `<table class="stats-table">
+                <thead><tr><th>材料 Material</th><th>练习次数</th><th>句子数</th><th>平均准确率</th><th>最佳</th></tr></thead>
+                <tbody>${data.by_material.map(m => `
+                    <tr>
+                        <td><a href="/practice/${m.material_id}">${m.material_id}</a></td>
+                        <td>${m.practice_count}</td>
+                        <td>${m.sentences_practiced}</td>
+                        <td>${m.avg_accuracy}%</td>
+                        <td>${m.best_accuracy}%</td>
+                    </tr>`).join("")}
+                </tbody></table>`;
+        }
+
+        // Recent sessions
+        const recentEl = document.getElementById("recent-sessions");
+        if (data.recent.length > 0) {
+            recentEl.innerHTML = `<table class="stats-table">
+                <thead><tr><th>时间</th><th>材料</th><th>原文</th><th>准确率</th></tr></thead>
+                <tbody>${data.recent.map(r => `
+                    <tr>
+                        <td>${r.created_at}</td>
+                        <td>${r.material_id}</td>
+                        <td class="text-cell">${r.original_text.substring(0, 50)}...</td>
+                        <td class="${r.accuracy >= 80 ? 'good' : r.accuracy >= 60 ? 'ok' : 'poor'}">${r.accuracy}%</td>
+                    </tr>`).join("")}
+                </tbody></table>`;
+        }
+    } catch (e) {
+        console.error("Failed to load progress:", e);
+    }
+});
+</script>
+{% endblock %}

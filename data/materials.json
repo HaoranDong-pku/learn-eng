@@ -1,0 +1,222 @@
+[
+  {
+    "id": "voa_healthy_eating",
+    "youtube_id": "1Do1kAmVfEk",
+    "title": "Healthy Eating: Easy Steps",
+    "speaker": "VOA Learning English",
+    "difficulty": "beginner",
+    "wpm": 110,
+    "description_zh": "VOA慢速英语：健康饮食的简单步骤，语速极慢，适合入门",
+    "segment_start": 0,
+    "segment_end": 180
+  },
+  {
+    "id": "voa_climate_change",
+    "youtube_id": "G4H1N_yXBiA",
+    "title": "Climate Change and Our World",
+    "speaker": "VOA Learning English",
+    "difficulty": "beginner",
+    "wpm": 115,
+    "description_zh": "VOA慢速英语：气候变化对世界的影响",
+    "segment_start": 0,
+    "segment_end": 180
+  },
+  {
+    "id": "ted_ed_procrastination",
+    "youtube_id": "arj7oStGLkU",
+    "title": "Why You Procrastinate Even When It Feels Bad",
+    "speaker": "TED-Ed",
+    "difficulty": "beginner",
+    "wpm": 125,
+    "description_zh": "TED-Ed动画：为什么你明知不好还是会拖延",
+    "segment_start": 0,
+    "segment_end": 240
+  },
+  {
+    "id": "bbc_6min_sleep",
+    "youtube_id": "4V3-0jVq7S0",
+    "title": "6 Minute English: Sleep",
+    "speaker": "BBC Learning English",
+    "difficulty": "beginner",
+    "wpm": 130,
+    "description_zh": "BBC六分钟英语：关于睡眠的讨论",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_ed_memory",
+    "youtube_id": "TUoJc0NPajQ",
+    "title": "How Does Your Memory Work?",
+    "speaker": "TED-Ed",
+    "difficulty": "beginner",
+    "wpm": 130,
+    "description_zh": "TED-Ed动画：你的记忆是如何工作的",
+    "segment_start": 0,
+    "segment_end": 240
+  },
+  {
+    "id": "bbc_6min_social_media",
+    "youtube_id": "nMEFbLfSVKU",
+    "title": "6 Minute English: Social Media",
+    "speaker": "BBC Learning English",
+    "difficulty": "beginner",
+    "wpm": 135,
+    "description_zh": "BBC六分钟英语：社交媒体对我们的影响",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_ed_habits",
+    "youtube_id": "lHWVjJ9piEs",
+    "title": "How to Break a Bad Habit",
+    "speaker": "TED-Ed",
+    "difficulty": "beginner",
+    "wpm": 135,
+    "description_zh": "TED-Ed动画：如何改掉坏习惯",
+    "segment_start": 0,
+    "segment_end": 240
+  },
+  {
+    "id": "ted_tim_urban",
+    "youtube_id": "arj7oStGLkU",
+    "title": "Inside the Mind of a Master Procrastinator",
+    "speaker": "Tim Urban",
+    "difficulty": "intermediate",
+    "wpm": 145,
+    "description_zh": "TED经典：拖延症患者的内心世界，幽默风趣",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_brene_brown",
+    "youtube_id": "iCvmsMzlF7o",
+    "title": "The Power of Vulnerability",
+    "speaker": "Brené Brown",
+    "difficulty": "intermediate",
+    "wpm": 148,
+    "description_zh": "TED经典：脆弱的力量，演讲清晰有感染力",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_simon_sinek",
+    "youtube_id": "qp0HIF3SfI4",
+    "title": "How Great Leaders Inspire Action",
+    "speaker": "Simon Sinek",
+    "difficulty": "intermediate",
+    "wpm": 150,
+    "description_zh": "TED经典：伟大的领导者如何激励行动",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_amy_cuddy",
+    "youtube_id": "Ks-_Mh1QhMc",
+    "title": "Your Body Language May Shape Who You Are",
+    "speaker": "Amy Cuddy",
+    "difficulty": "intermediate",
+    "wpm": 150,
+    "description_zh": "TED经典：肢体语言如何塑造你自己",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_dan_pink",
+    "youtube_id": "rrkrvAUbU9Y",
+    "title": "The Puzzle of Motivation",
+    "speaker": "Dan Pink",
+    "difficulty": "intermediate",
+    "wpm": 152,
+    "description_zh": "TED经典：关于动机的谜题",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_susan_cain",
+    "youtube_id": "c0KYU2j0TM4",
+    "title": "The Power of Introverts",
+    "speaker": "Susan Cain",
+    "difficulty": "intermediate",
+    "wpm": 155,
+    "description_zh": "TED经典：内向者的力量",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_james_clear",
+    "youtube_id": "PZ7lDrwYdZc",
+    "title": "1% Better Every Day",
+    "speaker": "James Clear",
+    "difficulty": "intermediate",
+    "wpm": 155,
+    "description_zh": "原子习惯作者：每天进步1%的力量",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_shawn_achor",
+    "youtube_id": "GXy__kBVq1M",
+    "title": "The Happy Secret to Better Work",
+    "speaker": "Shawn Achor",
+    "difficulty": "intermediate",
+    "wpm": 158,
+    "description_zh": "TED经典：快乐工作的秘密，语速适中偏快",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_yuval_harari",
+    "youtube_id": "nzj7Wg4DAbs",
+    "title": "Why Humans Run the World",
+    "speaker": "Yuval Noah Harari",
+    "difficulty": "upper",
+    "wpm": 162,
+    "description_zh": "人类简史作者：为什么人类主宰世界，学术性较强",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_malcolm_gladwell",
+    "youtube_id": "iCvmsMzlF7o",
+    "title": "Choice, Happiness and Spaghetti Sauce",
+    "speaker": "Malcolm Gladwell",
+    "difficulty": "upper",
+    "wpm": 165,
+    "description_zh": "畅销书作者：选择、幸福与意面酱，语速较快",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_hans_rosling",
+    "youtube_id": "hVimVzgtD6w",
+    "title": "The Best Stats You've Ever Seen",
+    "speaker": "Hans Rosling",
+    "difficulty": "upper",
+    "wpm": 168,
+    "description_zh": "数据可视化大师：你见过的最好的统计数据",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "cnn10_news",
+    "youtube_id": "Yocja_N5s1I",
+    "title": "CNN 10: World News Explained",
+    "speaker": "CNN 10",
+    "difficulty": "upper",
+    "wpm": 170,
+    "description_zh": "CNN 10新闻：世界新闻解读，新闻播报语速",
+    "segment_start": 0,
+    "segment_end": 300
+  },
+  {
+    "id": "ted_ken_robinson",
+    "youtube_id": "iG9CE55wbtY",
+    "title": "Do Schools Kill Creativity?",
+    "speaker": "Ken Robinson",
+    "difficulty": "upper",
+    "wpm": 172,
+    "description_zh": "TED最受欢迎演讲：学校扼杀创造力吗？语速快且有英式幽默",
+    "segment_start": 0,
+    "segment_end": 300
+  }
+]

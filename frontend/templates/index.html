@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}LearnEng - 材料库{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>影子跟读材料库</h1>
+    <p class="subtitle">选择适合你水平的材料开始练习 / Choose a material to start practicing</p>
+</div>
+
+<div class="filter-bar">
+    <button class="filter-btn active" data-difficulty="all">全部 All</button>
+    <button class="filter-btn" data-difficulty="beginner">入门 Beginner</button>
+    <button class="filter-btn" data-difficulty="intermediate">中级 Intermediate</button>
+    <button class="filter-btn" data-difficulty="upper">进阶 Upper</button>
+    <button class="add-material-btn" id="add-material-btn">+ 添加材料</button>
+</div>
+
+<div id="materials-grid" class="materials-grid">
+    <div class="loading">加载中 Loading...</div>
+</div>
+
+<!-- Add Material Modal -->
+<div id="add-modal-overlay" class="modal-overlay" style="display:none;">
+    <div class="modal">
+        <h2>添加自定义材料</h2>
+        <p class="modal-desc">粘贴 YouTube 链接，自动提取字幕并分析难度</p>
+        <input type="text" id="youtube-url-input" class="modal-input" placeholder="https://www.youtube.com/watch?v=..." />
+        <div id="modal-error" class="modal-error" style="display:none;"></div>
+        <div id="modal-loading" class="modal-loading" style="display:none;">分析中，请稍候 Analyzing...</div>
+        <div class="modal-actions">
+            <button id="modal-cancel-btn" class="modal-btn modal-btn-cancel">取消</button>
+            <button id="modal-confirm-btn" class="modal-btn modal-btn-confirm">添加</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
